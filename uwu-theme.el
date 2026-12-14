@@ -472,18 +472,18 @@ Also bind `class' to ((class color) (min-colors 89))."
                           ;; tab-bar: bar, then inactive tabs a step up, then the active tab
                           `(tab-bar ((t (:foreground ,uwu-subtle :background ,uwu-bg))))
                           `(tab-bar-tab ((t (:background ,uwu-highlight :foreground ,uwu-bright-white :weight bold
-                                                                 :box (:line-width (8 . 2) :color ,uwu-highlight)))))
+                                                                 :box (:line-width (14 . 2) :color ,uwu-highlight)))))
                           `(tab-bar-tab-inactive ((t (:background ,uwu-bright-black :foreground ,uwu-subtle
-                                                                          :box (:line-width (8 . 2) :color ,uwu-bright-black)))))
+                                                                          :box (:line-width (14 . 2) :color ,uwu-bright-black)))))
 
                           ;; tab-line
                           `(tab-line ((t (:foreground ,uwu-subtle :background ,uwu-bg))))
                           `(tab-line-tab ((t (:background ,uwu-highlight :foreground ,uwu-fg
-                                                                  :box (:line-width (8 . 2) :color ,uwu-highlight)))))
+                                                                  :box (:line-width (14 . 2) :color ,uwu-highlight)))))
                           `(tab-line-tab-current ((t (:background ,uwu-highlight :foreground ,uwu-bright-white :weight bold
-                                                                          :box (:line-width (8 . 2) :color ,uwu-highlight)))))
+                                                                          :box (:line-width (14 . 2) :color ,uwu-highlight)))))
                           `(tab-line-tab-inactive ((t (:background ,uwu-bright-black :foreground ,uwu-subtle
-                                                                           :box (:line-width (8 . 2) :color ,uwu-bright-black)))))
+                                                                           :box (:line-width (14 . 2) :color ,uwu-bright-black)))))
                           `(tab-line-highlight ((t (:background ,uwu-highlight :foreground ,uwu-bright-white))))
                           `(tab-line-close-highlight ((t (:foreground ,uwu-red))))
                           ;; log-view (vc-log)
