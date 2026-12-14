@@ -222,7 +222,6 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(mode-line-highlight ((t (:foreground ,uwu-magenta :box nil :weight bold))))
                           `(fringe ((t (:background ,uwu-bg :foreground ,uwu-highlight))))
                           `(fill-column-indicator ((,class :foreground ,uwu-highlight :weight semilight)))
-                          `(linum ((t (:background ,uwu-black :foreground ,uwu-white))))
                           `(line-number ((t (:foreground ,(if uwu-distinct-line-numbers uwu-white uwu-comment)
                                                          ,@(when uwu-distinct-line-numbers
                                                              (list :background uwu-black))))))
@@ -240,10 +239,6 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(isearch ((t (:inverse-video t :background ,uwu-highlight :foreground ,uwu-bright-blue))))
                           `(isearch-fail ((t (:inverse-video t :background ,uwu-bg :foreground ,uwu-error))))
                           `(lazy-highlight ((t (:foreground ,uwu-blue :background ,uwu-bg :inverse-video t))))
-                          `(grep-context-face ((t (:foreground ,uwu-fg))))
-                          `(grep-error-face ((t (:foreground ,uwu-red :weight bold :underline t))))
-                          `(grep-hit-face ((t (:foreground ,uwu-bright-blue))))
-                          `(grep-match-face ((t (:foreground ,uwu-bright-blue :weight bold))))
                           `(match ((t (:background ,uwu-black :foreground ,uwu-bright-blue :weight bold))))
                           `(completions-annotations ((t (:foreground ,uwu-white))))
                           `(completions-common-part ((t (:foreground ,uwu-bright-blue))))
@@ -269,7 +264,6 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(org-checkbox ((t (:background ,uwu-bg :foreground ,uwu-fg
                                                           :box (:line-width 1 :style released-button)))))
                           `(org-date ((t (:foreground ,uwu-blue :underline t))))
-                          `(org-deadline-announce ((t (:foreground ,uwu-red))))
                           `(org-done ((t (:weight bold :foreground ,uwu-green))))
                           `(org-formula ((t (:foreground ,uwu-yellow))))
                           `(org-headline-done ((t (:foreground ,uwu-comment))))
@@ -359,8 +353,8 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(company-tooltip-mouse ((t (:background ,uwu-black))))
                           `(company-tooltip-common ((t (:foreground ,uwu-green))))
                           `(company-tooltip-common-selection ((t (:foreground ,uwu-green))))
-                          `(company-scrollbar-fg ((t (:background ,uwu-black))))
-                          `(company-scrollbar-bg ((t (:background ,uwu-bright-black))))
+                          `(company-tooltip-scrollbar-thumb ((t (:background ,uwu-black))))
+                          `(company-tooltip-scrollbar-track ((t (:background ,uwu-bright-black))))
                           `(company-preview ((t (:foreground ,uwu-bright-green :background ,uwu-black))))
                           `(company-preview-common ((t (:foreground ,uwu-bright-green :background ,uwu-black))))
                           ;; term, ansi-term, vterm
@@ -380,8 +374,6 @@ Also bind `class' to ((class color) (min-colors 89))."
                                                              :background ,uwu-bright-cyan))))
                           `(term-color-white ((t (:foreground ,uwu-fg
                                                               :background ,uwu-fg))))
-                          `(term-default-fg-color ((t (:foreground ,uwu-fg))))
-                          `(term-default-bg-color ((t (:background ,uwu-bg))))
                           ;; eshell
                           `(eshell-prompt ((t (:foreground ,uwu-cyan :weight bold))))
                           `(eshell-ls-archive ((t (:foreground ,uwu-red :weight bold))))
@@ -511,11 +503,8 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(vc-dir-mark-indicator ((t (:foreground ,uwu-magenta :weight bold))))
                           `(vc-dir-status-edited ((t (:foreground ,uwu-yellow))))
                           `(vc-dir-status-up-to-date ((t (:foreground ,uwu-green))))
-                          `(vc-dir-status-added ((t (:foreground ,uwu-bright-green :weight bold))))
-                          `(vc-dir-status-removed ((t (:foreground ,uwu-bright-red :weight bold))))
-                          `(vc-dir-status-conflict ((t (:foreground ,uwu-red :weight bold :underline t))))
+                          `(vc-dir-status-warning ((t (:foreground ,uwu-red :weight bold))))
                           `(vc-dir-status-ignored ((t (:foreground ,uwu-comment))))
-                          `(vc-dir-status-unregistered ((t (:foreground ,uwu-bright-cyan))))
                           ;; spaceline
                           `(spaceline-flycheck-error  ((t (:foreground ,uwu-error))))
                           `(spaceline-flycheck-info   ((t (:foreground ,uwu-cyan))))
@@ -707,7 +696,6 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(shr-link ((t (:inherit link))))
                           `(shr-selected-link ((t (:inherit link-visited))))
                           ;; message
-                          `(message-cited-text ((t (:inherit font-lock-comment-face))))
                           `(message-header-name ((t (:foreground ,uwu-comment))))
                           `(message-header-other ((t (:foreground ,uwu-magenta))))
                           `(message-header-to ((t (:foreground ,uwu-yellow :weight bold))))
@@ -754,23 +742,16 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(mu4e-flagged-face ((t (:foreground ,uwu-blue :weight normal))))
                           `(mu4e-warning-face ((t (:foreground ,uwu-red :slant normal :weight bold))))
                           `(mu4e-trashed-face ((t (:foreground ,uwu-comment :strike-through t))))
-                          `(mu4e-cited-1-face ((t (:foreground ,uwu-bright-blue :slant italic :weight normal))))
-                          `(mu4e-cited-2-face ((t (:foreground ,uwu-bright-green :slant italic :weight normal))))
-                          `(mu4e-cited-3-face ((t (:foreground ,uwu-bright-magenta :slant italic :weight normal))))
-                          `(mu4e-cited-4-face ((t (:foreground ,uwu-bright-red :slant italic :weight normal))))
-                          `(mu4e-cited-5-face ((t (:foreground ,uwu-blue :slant italic :weight normal))))
-                          `(mu4e-cited-6-face ((t (:foreground ,uwu-green :slant italic :weight normal))))
-                          `(mu4e-cited-7-face ((t (:foreground ,uwu-magenta :slant italic :weight normal))))
-                          `(mu4e-view-url-number-face ((t (:foreground ,uwu-yellow :weight normal))))
+                          `(mu4e-url-number-face ((t (:foreground ,uwu-yellow :weight normal))))
                           `(mu4e-header-highlight-face
                             ((t (:extend t :inherit unspecified
                                  :foreground unspecified :background ,uwu-bg
                                  :underline unspecified :weight unspecified))))
-                          `(mu4e-view-contact-face ((t (:foreground ,uwu-fg  :weight normal))))
-                          `(mu4e-view-header-key-face ((t (:inherit message-header-name :weight normal))))
-                          `(mu4e-view-header-value-face ((t (:foreground ,uwu-cyan :weight normal :slant normal))))
-                          `(mu4e-view-link-face ((t (:inherit link))))
-                          `(mu4e-view-special-header-value-face ((t (:foreground ,uwu-blue :weight normal :underline nil))))
+                          `(mu4e-contact-face ((t (:foreground ,uwu-fg  :weight normal))))
+                          `(mu4e-header-key-face ((t (:inherit message-header-name :weight normal))))
+                          `(mu4e-header-value-face ((t (:foreground ,uwu-cyan :weight normal :slant normal))))
+                          `(mu4e-link-face ((t (:inherit link))))
+                          `(mu4e-special-header-value-face ((t (:foreground ,uwu-blue :weight normal :underline nil))))
                           ;; nano emacs
                           `(nano-face-default ((t (:foreground ,uwu-white, :background ,uwu-black))))
                           `(nano-face-header-default ((t (:foreground ,uwu-white, :background ,uwu-black))))
