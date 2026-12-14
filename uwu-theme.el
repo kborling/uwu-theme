@@ -66,6 +66,7 @@
       ("uwu-bright-cyan"    . "#6DB0AD")
       ("uwu-bright-white"   . "#C5C8C9")
       ("uwu-comment"        . "#828A8C")
+      ("uwu-subtle"         . "#9AA2A4")
       ("uwu-highlight"      . "#2F3638")
       ("uwu-warning"        . "#E6D967")
       ("uwu-error"          . "#EF4444"))))
@@ -468,24 +469,23 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(diff-hl-change ((,class (:inverse-video t :foreground ,uwu-warning :background ,uwu-bg))))
                           `(diff-hl-delete ((,class (:inverse-video t :foreground ,uwu-error :background ,uwu-bg))))
                           `(diff-hl-insert ((,class (:inverse-video t :foreground ,uwu-bright-green :background ,uwu-bg))))
-                          ;; tab-bar
-                          `(tab-bar ((t (:foreground ,uwu-comment :background ,uwu-bg))))
-                          `(tab-bar-tab ((t (:background ,uwu-highlight
-                                                         :foreground ,uwu-bright-white
-                                                         :box (:line-width (4 . 2) :color ,uwu-highlight)))))
-                          `(tab-bar-tab-inactive ((t (:background ,uwu-bg
-                                                                  :foreground ,uwu-comment
-                                                                  :box (:line-width (4 . 2) :color ,uwu-bg)))))
+                          ;; tab-bar: bar, then inactive tabs a step up, then the active tab
+                          `(tab-bar ((t (:foreground ,uwu-subtle :background ,uwu-bg))))
+                          `(tab-bar-tab ((t (:background ,uwu-highlight :foreground ,uwu-bright-white :weight bold
+                                                                 :box (:line-width (4 . 2) :color ,uwu-highlight)))))
+                          `(tab-bar-tab-inactive ((t (:background ,uwu-bright-black :foreground ,uwu-subtle
+                                                                          :box (:line-width (4 . 2) :color ,uwu-bright-black)))))
 
                           ;; tab-line
-                          `(tab-line ((t (:foreground ,uwu-comment :background ,uwu-bg))))
+                          `(tab-line ((t (:foreground ,uwu-subtle :background ,uwu-bg))))
+                          `(tab-line-tab ((t (:background ,uwu-highlight :foreground ,uwu-fg
+                                                                  :box (:line-width (4 . 2) :color ,uwu-highlight)))))
+                          `(tab-line-tab-current ((t (:background ,uwu-highlight :foreground ,uwu-bright-white :weight bold
+                                                                          :box (:line-width (4 . 2) :color ,uwu-highlight)))))
+                          `(tab-line-tab-inactive ((t (:background ,uwu-bright-black :foreground ,uwu-subtle
+                                                                           :box (:line-width (4 . 2) :color ,uwu-bright-black)))))
+                          `(tab-line-highlight ((t (:background ,uwu-highlight :foreground ,uwu-bright-white))))
                           `(tab-line-close-highlight ((t (:foreground ,uwu-red))))
-                          `(tab-line-tab ((t (:background ,uwu-highlight
-                                                          :foreground ,uwu-bright-white
-                                                          :box (:line-width (4 . 2) :color ,uwu-highlight)))))
-                          `(tab-line-tab-inactive ((t (:background ,uwu-bg
-                                                                   :foreground ,uwu-comment
-                                                                   :box (:line-width (4 . 2) :color ,uwu-bg)))))
                           ;; log-view (vc-log)
                           `(log-view-file ((t (:foreground ,uwu-blue :weight bold))))
                           `(log-view-message ((t (:foreground ,uwu-fg))))
