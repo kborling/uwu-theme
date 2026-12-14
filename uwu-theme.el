@@ -82,6 +82,10 @@
 (defvar uwu-scale-shr-headlines nil
   "Whether `shr' headlines should be scaled.")
 
+(defgroup uwu-theme nil
+  "Options for the uwu theme."
+  :group 'faces)
+
 (defcustom uwu-distinct-line-numbers t
   "Whether line numbers should look distinct."
   :type 'boolean
@@ -108,31 +112,31 @@
   :package-version '(uwu . "1.0"))
 
 (defcustom uwu-height-plus-2 1.1
-  "Font size +1."
-  :type 'number
-  :group 'uwu-theme
-  :package-version '(uwu . "1.0"))
-
-(defcustom uwu-height-plus-3 1.125
   "Font size +2."
   :type 'number
   :group 'uwu-theme
   :package-version '(uwu . "1.0"))
 
-(defcustom uwu-height-plus-4 1.15
+(defcustom uwu-height-plus-3 1.125
   "Font size +3."
   :type 'number
   :group 'uwu-theme
   :package-version '(uwu . "1.0"))
 
-(defcustom uwu-height-plus-5 1.2
+(defcustom uwu-height-plus-4 1.15
   "Font size +4."
   :type 'number
   :group 'uwu-theme
   :package-version '(uwu . "1.0"))
 
-(defcustom uwu-height-plus-6 1.3
+(defcustom uwu-height-plus-5 1.2
   "Font size +5."
+  :type 'number
+  :group 'uwu-theme
+  :package-version '(uwu . "1.0"))
+
+(defcustom uwu-height-plus-6 1.3
+  "Font size +6."
   :type 'number
   :group 'uwu-theme
   :package-version '(uwu . "1.0"))
@@ -745,7 +749,7 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(mu4e-url-number-face ((t (:foreground ,uwu-yellow :weight normal))))
                           `(mu4e-header-highlight-face
                             ((t (:extend t :inherit unspecified
-                                 :foreground unspecified :background ,uwu-bg
+                                 :foreground unspecified :background ,uwu-highlight
                                  :underline unspecified :weight unspecified))))
                           `(mu4e-contact-face ((t (:foreground ,uwu-fg  :weight normal))))
                           `(mu4e-header-key-face ((t (:inherit message-header-name :weight normal))))
@@ -753,26 +757,26 @@ Also bind `class' to ((class color) (min-colors 89))."
                           `(mu4e-link-face ((t (:inherit link))))
                           `(mu4e-special-header-value-face ((t (:foreground ,uwu-blue :weight normal :underline nil))))
                           ;; nano emacs
-                          `(nano-face-default ((t (:foreground ,uwu-white, :background ,uwu-black))))
-                          `(nano-face-header-default ((t (:foreground ,uwu-white, :background ,uwu-black))))
-                          `(nano-face-tag-default ((t (:height 0.85 :foreground ,uwu-white, :background ,uwu-black))))
-                          `(nano-face-header-strong ((t (:foreground ,uwu-white, :background ,uwu-black :weight bold))))
-                          `(nano-face-strong ((t (:foreground ,uwu-white, :background ,uwu-black :weight bold))))
-                          `(nano-face-header-filler ((t (:foreground ,uwu-white, :background ,uwu-black))))
+                          `(nano-face-default ((t (:foreground ,uwu-white :background ,uwu-black))))
+                          `(nano-face-header-default ((t (:foreground ,uwu-white :background ,uwu-black))))
+                          `(nano-face-tag-default ((t (:height 0.85 :foreground ,uwu-white :background ,uwu-black))))
+                          `(nano-face-header-strong ((t (:foreground ,uwu-white :background ,uwu-black :weight bold))))
+                          `(nano-face-strong ((t (:foreground ,uwu-white :background ,uwu-black :weight bold))))
+                          `(nano-face-header-filler ((t (:foreground ,uwu-white :background ,uwu-black))))
                           `(nano-face-header-separator ((t (:background ,uwu-bg))))
                           `(nano-face-header-popout ((t (:foreground ,uwu-black :background ,uwu-yellow))))
                           `(nano-face-tag-popout ((t (:height 0.85 :foreground ,uwu-black :background ,uwu-yellow))))
                           `(nano-face-header-highlight ((t (:foreground ,uwu-black :background ,uwu-green))))
-                          `(nano-face-header-faded ((t (:foreground ,uwu-black, :background ,uwu-comment))))
-                          `(nano-face-tag-faded ((t (:height 0.85 :foreground ,uwu-black, :background ,uwu-comment))))
-                          `(nano-face-header-critical ((t (:foreground ,uwu-black, :background ,uwu-error))))
-                          `(nano-face-critical ((t (:foreground ,uwu-black, :background ,uwu-error))))
-                          `(nano-face-tag-critical ((t (:height 0.85 :foreground ,uwu-black, :background ,uwu-error))))
-                          `(nano-face-header-subtle ((t (:foreground ,uwu-comment, :background ,uwu-bg))))
-                          `(nano-face-subtle ((t (:foreground ,uwu-comment, :background ,uwu-bg))))
-                          `(nano-face-header-salient ((t (:foreground ,uwu-black, :background ,uwu-magenta))))
-                          `(nano-face-salient ((t (:foreground ,uwu-magenta, :background ,uwu-bg))))
-                          `(nano-face-tag-salient ((t (:height 0.85 :foreground ,uwu-black, :background ,uwu-magenta))))
+                          `(nano-face-header-faded ((t (:foreground ,uwu-black :background ,uwu-comment))))
+                          `(nano-face-tag-faded ((t (:height 0.85 :foreground ,uwu-black :background ,uwu-comment))))
+                          `(nano-face-header-critical ((t (:foreground ,uwu-black :background ,uwu-error))))
+                          `(nano-face-critical ((t (:foreground ,uwu-black :background ,uwu-error))))
+                          `(nano-face-tag-critical ((t (:height 0.85 :foreground ,uwu-black :background ,uwu-error))))
+                          `(nano-face-header-subtle ((t (:foreground ,uwu-comment :background ,uwu-bg))))
+                          `(nano-face-subtle ((t (:foreground ,uwu-comment :background ,uwu-bg))))
+                          `(nano-face-header-salient ((t (:foreground ,uwu-black :background ,uwu-magenta))))
+                          `(nano-face-salient ((t (:foreground ,uwu-magenta :background ,uwu-bg))))
+                          `(nano-face-tag-salient ((t (:height 0.85 :foreground ,uwu-black :background ,uwu-magenta))))
                           `(nano-face-tag-strong ((t (:height 0.85 :foreground ,uwu-fg :background ,uwu-bg))))
                           `(nano-face-variable-pitch ((t (:foreground ,uwu-fg :background ,uwu-bg))))
                           ;; magit
